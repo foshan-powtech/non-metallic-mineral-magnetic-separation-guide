@@ -55,39 +55,30 @@ Results vary by ore and are confirmed by the sample test.
 Wet magnetic separation feed is often described by solids concentration by weight, Cw (%), and by slurry density. The converter in [`tools/slurry_density_calculator.py`](tools/slurry_density_calculator.py) uses the standard two-component relation, with water density taken as 1:
 
 ```text
-rho_slurry = 100 / (Cw / 
+rho_slurry = 100 / (Cw / SG_solid + (100 - Cw))
+```
 
+The default solid specific gravity is SG = 2.65, a common value for quartz and for many kaolin feeds. Bauxite is often in the range 3.0–3.2; pass that value with `--sg`. The output is a calculation from the stated SG. It is not a measured plant density, and it does not replace a density reading on the actual slurry.
 
+```bash
+python3 tools/slurry_density_calculator.py --cw 18 --sg 2.65
+python3 tools/slurry_density_calculator.py --density 1.126 --sg 2.65
+python3 tools/slurry_density_calculator.py --table
+python3 tools/slurry_density_calculator.py --table --sg 3.1
+```
 
+## Related technical pages
 
+- Bauxite beneficiation and calcination, including the five-step wet pilot-test videos: [https://www.magnetechina.com/equipment/bauxite-beneficiation-calcination/](https://www.magnetechina.com/equipment/bauxite-beneficiation-calcination/)
+- Wet slurry magnetic separators: [https://www.powtechina.com/products/wet-slurry-magnetic-separators/](https://www.powtechina.com/products/wet-slurry-magnetic-separators/)
+- Kaolin and feldspar iron removal: [https://ptmsmagnet.com/buyer-guides/kaolin-feldspar-iron-removal/](https://ptmsmagnet.com/buyer-guides/kaolin-feldspar-iron-removal/)
+- Industrial kaolin: [https://www.ptmskaolin.com/](https://www.ptmskaolin.com/)
 
+## Contact
 
+- Email: [sales@powtechina.com](mailto:sales@powtechina.com)
+- WhatsApp: +86 139 2990 7491
 
+## License
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+[MIT](LICENSE)
